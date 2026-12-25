@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px Fredoka,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#1f8a70,#0b332f 70%) fixed;text-align:center;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+header,.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px}header{justify-content:space-between}
+button,a.big,input{font:600 1rem Fredoka,system-ui;border:0;border-radius:12px;padding:10px 16px;background:#fff;color:#173b36;cursor:pointer;box-shadow:0 4px 0 #0005;text-decoration:none}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.45}:focus-visible{outline:3px solid #fff}
+.big{background:#ffc53d;font-size:1.25rem}.logo{display:flex;gap:8px;align-items:center}.logo img{width:28px}
+main{display:none;max-width:1000px;margin:auto}main.on{display:block}#home.on,#get.on{display:flex;flex-direction:column;gap:12px;max-width:340px;align-items:stretch}#get img{align-self:center}
+h1{font-size:2.6rem;margin:0}#hero{width:200px;align-self:center;border:10px solid #a8701f;border-radius:14px;animation:f 5s ease-in-out infinite}@keyframes f{50%{transform:rotate(3deg)}}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:8px}#grid button{min-height:96px}#grid small{display:block}
+#table{position:relative;height:calc(100vh - 160px);min-height:460px;background:#f4f7f6;border-radius:16px;touch-action:none;overflow:hidden;user-select:none}
+#table canvas{position:absolute;filter:drop-shadow(1px 2px 2px #0008);cursor:grab}#table canvas.done{filter:none;cursor:default}
+#frame{position:absolute;background:#fff;border:10px solid #b57a22;border-radius:8px;box-sizing:content-box}#frame.hint{outline:none}#ghost{position:absolute;border:3px dashed #e8590c;background:#ffc53d66}
+#load{position:fixed;inset:0;z-index:999;background:#0b332f;display:grid;place-content:center;transition:opacity .4s}
+dialog{border:0;border-radius:18px;padding:24px;text-align:center;max-width:320px}dialog button{margin:6px;background:#ffc53d}.stars{font-size:2.4rem;color:#e8a100}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

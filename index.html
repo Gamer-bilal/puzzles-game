@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>BLX GAMES Jigsaw Puzzle</title>
+    <meta name="theme-color" content="#0f4c45">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="load"><img src="icon.svg" alt="BLX GAMES" width="120">
+        <p>Loading…</p>
+    </div>
+    <header><button data-go="home" class="logo"><img src="icon.svg" alt=""> BLX GAMES</button><button id="snd"></button>
+    </header>
+    <main id="home">
+        <h1>Jigsaw Puzzle</h1><canvas id="hero" width="300" height="300"></canvas>
+        <p id="sum"></p>
+        <button class="big" id="play">Play now</button><button data-go="levels">Select levels</button><button
+            id="how">How to play</button><button id="set">Settings</button><button data-go="get">Download game</button>
+    </main>
+    <main id="levels">
+        <h2>Levels</h2>
+        <div class="row"><button id="prev">Previous</button><b id="tier"></b><button id="next">Next</button><input
+                id="find" type="number" min="1" placeholder="Level #" aria-label="Find level"></div>
+        <div id="grid"></div>
+    </main>
+    <main id="game">
+        <div class="row"><button data-go="levels">Levels</button><b id="info"></b><button id="hint">Hint</button><button
+                id="redo">Restart</button><button id="pause">Pause</button></div>
+        <div id="table"></div>
+    </main>
+    <main id="get"><img src="icon.svg" alt="BLX GAMES" width="100">
+        <h2>Download BLX GAMES</h2><button class="big" id="install">Install app</button><a class="big"
+            href="blx-games-source.zip" download>Download source ZIP</a>
+        <p><b>Windows:</b> open the hosted game in Edge or Chrome and choose Install.<br><b>Android:</b> Chrome menu,
+            then Install app.<br><b>iPhone and iPad:</b> Safari Share, then Add to Home Screen.<br><b>Browser:</b> just
+            play here.</p>
+    </main>
+    <dialog id="box">
+        <div id="msg"></div>
+    </dialog>
+    <script src="js/art.js"></script>
+    <script src="js/puzzle.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
