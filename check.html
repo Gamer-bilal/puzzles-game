@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLX install check</title>
+<link rel="manifest" href="manifest.json">
+
+<body style="font:16px system-ui;padding:12px">
+    <h2>BLX install check</h2><button id="b" disabled>Install app</button>
+    <pre id="o" style="white-space:pre-wrap"></pre>
+    <script>
+        const o = document.getElementById('o'), b = document.getElementById('b'), say = (k, v) => o.textContent += k + ': ' + v + '\n'; let p;
+        addEventListener('beforeinstallprompt', e => { e.preventDefault(); p = e; b.disabled = false; say('Install prompt', 'AVAILABLE, tap the button') });
+        addEventListener('error', e => say('JS error', e.message));
+        b.onclick = async () => { p.prompt(); say('Your choice', (await p.userChoice).outcome); b.disabled = true };
+        (async () => {
+            say('Browser', navigator.userAgent); say('HTTPS', isSecureContext); say('Opened as app', matchMedia('(display-mode: standalone)').matches);
+            try { const t = await (await fetch('index.html', { cache: 'no-store' })).text(), a = t.indexOf('js/app.js'), w = t.indexOf('js/pwa.js'); say('index.html manifest link', /rel=["']manifest["']/.test(t)); say('pwa.js after app.js', a > -1 && w > a) } catch (e) { say('index.html', e) }
+            for (const f of ['manifest.json', 'sw.js', 'style.css', 'js/art.js', 'js/puzzle.js', 'js/app.js', 'js/pwa.js', 'icon-192.png', 'icon-512.png']) { try { const r = await fetch(f, { cache: 'no-store' }); say(f, r.status) } catch (e) { say(f, e) } }
+            try {
+                const m = await (await fetch('manifest.json', { cache: 'no-store' })).json(); say('name / display', m.name + ' / ' + m.display); say('start_url', new URL(m.start_url, location).href); say('scope', new URL(m.scope, location).href);
+                for (const i of m.icons) { const im = new Image(); im.src = i.src; await im.decode(); say(i.src, im.width + 'x' + im.height + ' (declared ' + i.sizes + ')') }
+            } catch (e) { say('Manifest or icon problem', e) }
+            try { await navigator.serviceWorker.register('sw.js'); const r = await navigator.serviceWorker.ready; say('Service worker scope', r.scope) } catch (e) { say('Service worker', e) }
+            setTimeout(() => { if (!p) say('Install prompt', 'not received'); say('Done', 'send a screenshot') }, 5000)
+        })();
+    </script>
